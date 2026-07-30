@@ -1742,38 +1742,47 @@ class WhatsAppService {
 
     userName = callByName ? userName : 'Cliente sem nome';
     const user = userName !== 'Cliente sem nome' ? ' ' + userName : '';
-    
+
+    function getHoursInTimezone(timezone) {
+      const options = {
+        timeZone: timezone,
+        hour: 'numeric',
+        hour12: false
+      };
+
+      const formatter = new Intl.DateTimeFormat('en-US', options);
+      const hourString = formatter.format(new Date());
+
+      return parseInt(hourString, 10);
+    }
+
+    let time = getHoursInTimezone("America/Sao_Paulo")
+
+    let salute = '';
+
+    if(time >= 12) {
+      if(time >= 18) { 
+        salute = `Boa noite${user}!`;
+      }
+      else {
+        salute = `Boa tarde${user}!`;
+      }
+    }
+    else {
+      salute = `Bom dia${user}!`;
+    }
+      
     const messages = [
-      `Opa${user}! Estamos no aguardo do seu pedido!`, 
-      `Olá${user}! Estamos no aguardo do seu pedido!`,
-      `Oi${user}! Estamos no aguardo do seu pedido!`,
-      `Opa${user}! Já estamos no aguardo do seu pedido!`,
-      `Olá${user}! Já estamos no aguardo do seu pedido!`,
-      `Oi${user}! Já estamos no aguardo do seu pedido!`,
-      `Opa${user}! Já estamos no aguardo do pedido!`,
-      `Olá${user}! Já estamos no aguardo do pedido!`,
-      `Oi${user}! Já estamos no aguardo do pedido!`,
-      `Opa${user}! Estamos aguardando o pedido!`,
-      `Olá${user}! Estamos aguardando o pedido!`,
-      `Oi${user}! Estamos aguardando o pedido!`,
-      `Opa${user}! Já estamos aguardando o pedido!`,
-      `Olá${user}! Já estamos aguardando o pedido!`,
-      `Oi${user}! Já estamos aguardando o pedido!`,
-      `Opa${user}! Nós estamos no aguardo do seu pedido!`, 
-      `Olá${user}! Nós estamos no aguardo do seu pedido!`,
-      `Oi${user}! Nós estamos no aguardo do seu pedido!`,
-      `Opa${user}! Nós já estamos no aguardo do seu pedido!`,
-      `Olá${user}! Nós já estamos no aguardo do seu pedido!`,
-      `Oi${user}! Nós já estamos no aguardo do seu pedido!`,
-      `Opa${user}! Nós já estamos no aguardo do pedido!`,
-      `Olá${user}! Nós já estamos no aguardo do pedido!`,
-      `Oi${user}! Nós já estamos no aguardo do pedido!`,
-      `Opa${user}! Nós estamos aguardando o pedido!`,
-      `Olá${user}! Nós estamos aguardando o pedido!`,
-      `Oi${user}! Nós estamos aguardando o pedido!`,
-      `Opa${user}! Nós já estamos aguardando o pedido!`,
-      `Olá${user}! Nós já estamos aguardando o pedido!`,
-      `Oi${user}! Nós já estamos aguardando o pedido!`
+      `${salute} Estamos no aguardo do seu pedido!`, 
+      `${salute} Já estamos no aguardo do seu pedido!`,
+      `${salute} Já estamos no aguardo do pedido!`,
+      `${salute} Estamos aguardando o pedido!`,
+      `${salute} Já estamos aguardando o pedido!`,
+      `${salute} Nós estamos no aguardo do seu pedido!`, 
+      `${salute} Nós já estamos no aguardo do seu pedido!`,
+      `${salute} Nós já estamos no aguardo do pedido!`,
+      `${salute} Nós estamos aguardando o pedido!`,
+      `${salute} Nós já estamos aguardando o pedido!`,
     ];
 
     const products = await productsConfig.getUserEmptyProductsDb(userId);
