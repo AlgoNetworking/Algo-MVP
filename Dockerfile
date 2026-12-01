@@ -1,4 +1,4 @@
-FROM node:20-bullseye-slim
+FROM node:20-bookworm-slim
 
 # Install only essential dependencies for Baileys
 RUN apt-get update && apt-get install -y --no-install-recommends \
